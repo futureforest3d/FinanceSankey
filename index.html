@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FinanceSankey</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo" aria-hidden="true"></span>FinanceSankey <small>Montréal, Québec · 2026 figures</small></div>
+    <div class="actions">
+      <button id="btnSave" class="btn primary" title="Download all settings and results as a CSV">Save CSV</button>
+      <label class="btn" title="Load a FinanceSankey CSV to fill in all fields">Load CSV<input id="fileLoad" type="file" accept=".csv,text/csv" hidden></label>
+      <button id="btnReset" class="btn ghost" title="Restore the 2026 defaults">Reset to defaults</button>
+    </div>
+  </header>
+
+  <section id="panel" class="graybox" aria-label="Inputs">
+    <div class="panel-head">
+      <div id="panelTitle"></div>
+      <div class="hint">Fields in <i>italics</i> are carried over from the year before. Changed fields get a <span class="dot"></span> and a ↺ button to undo.</div>
+    </div>
+    <div class="panel-scroll" id="panelBody"></div>
+    <div class="panel-foot" id="panelFoot"></div>
+  </section>
+
+  <nav id="tabs" class="tabs" role="tablist"></nav>
+  <main id="view"></main>
+
+  <footer class="disclaimer">
+    FinanceSankey is an estimating tool, not financial or tax advice. Taxes are simplified (salary income only, no other credits). Check figures with your bank, notary or an accountant before deciding.
+  </footer>
+
+  <script src="js/data2026.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/sankey.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/csv.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
