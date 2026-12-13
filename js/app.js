@@ -34,7 +34,13 @@ window.FS = window.FS || {};
       App.state = St.createDefault(); App.editYear = 0; App.view = 0; St.clearSaved(); renderAll();
     });
     window.addEventListener('resize', debounce(renderView, 150));
-    renderAll();
+    try { renderAll(); }
+    catch (e) {
+      // saved data this version can't read: start again from the 2026 defaults
+      console.error('FinanceSankey: saved settings could not be used, restoring defaults.', e);
+      St.clearSaved(); App.state = St.createDefault(); renderAll();
+      toast('Saved settings could not be read — restored the 2026 defaults.');
+    }
   }
 
   function recompute() {

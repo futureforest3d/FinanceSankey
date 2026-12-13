@@ -145,7 +145,18 @@ window.FS = window.FS || {};
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return null;
       const s = JSON.parse(raw);
-      if (s && s.app === 'FinanceSankey' && s.years && s.years.length) { ensureYears(s); return s; }
+      if (s && s.app === 'FinanceSankey' && s.years && s.years.length && s.global && s.years[0].overrides) {
+        // repair a partial save: any missing Year-1 field falls back to the 2026 default
+        const d = defaultYear1(), y1 = s.years[0].overrides;
+        Object.keys(d).forEach((k) => {
+          const bad = !(k in y1) || ((KEYS[k] || {}).list && !Array.isArray(y1[k]));
+          if (bad) y1[k] = d[k];
+        });
+        const dg = createDefault().global;
+        Object.keys(dg).forEach((k) => { if (s.global[k] === undefined) s.global[k] = dg[k]; });
+        ensureYears(s);
+        return s;
+      }
     } catch (e) { /* ignore */ }
     return null;
   }
